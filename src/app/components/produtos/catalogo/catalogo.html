@@ -1,0 +1,32 @@
+<h1 class="text-center">Catálogo</h1>
+
+<mat-grid-list cols="2" rowHeight="400px">
+    @for (produto of produtos; track $index) {
+    <mat-grid-tile>
+        <mat-card class="example-card" appearance="outlined">
+            <mat-card-header>
+                <mat-card-title>{{produto.title}}</mat-card-title>
+                <mat-card-subtitle>Gênero: {{produto.genre}} | Plataforma: {{produto.platform}}</mat-card-subtitle>
+            </mat-card-header>
+
+            <img width="150px" mat-card-image [src]="produto.imageLink">
+
+            <mat-card-actions>
+                <div class="div-buttons">
+                    <button matFab>
+                        <mat-icon>add</mat-icon>
+                    </button>
+                    @if(logado){
+                    <button matFab routerLink="/produto/editar/{{produto.id}}">
+                        <mat-icon>edit</mat-icon>
+                    </button>
+                    <button matFab (click)="openDialog('500ms', '500ms', produto.id)">
+                        <mat-icon>delete</mat-icon>
+                    </button>
+                    }
+                </div>
+            </mat-card-actions>
+        </mat-card>
+    </mat-grid-tile>
+    }
+</mat-grid-list>

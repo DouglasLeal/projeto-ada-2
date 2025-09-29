@@ -1,0 +1,14 @@
+<mat-toolbar class="toolbar">
+  <a routerLink="/">Ada</a>
+
+  <div class="div-buttons">
+    <button mat-button="filled" routerLink="/produto/novo">Novo Produto</button>
+
+    @if(logado){
+    <button matButton="tonal" (click)="logout()">Logout</button>
+    }@else {
+    <button matButton="tonal" routerLink="/usuario/login">Login</button>
+    }
+  </div>
+
+</mat-toolbar>

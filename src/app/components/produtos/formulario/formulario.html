@@ -1,0 +1,42 @@
+@if(produto.id == ""){
+    <h1 class="text-center">Novo Produto</h1>
+}@else {
+    <h1 class="text-center">Editar Produto</h1>
+}
+
+<div class="form">
+    <mat-form-field appearance="outline">
+        <mat-label>Título</mat-label>
+        <input matInput placeholder="Placeholder" [(ngModel)]="produto.title">
+    </mat-form-field>
+    <mat-form-field appearance="outline">
+        <mat-label>Gênero</mat-label>
+        <input matInput placeholder="Placeholder" [(ngModel)]="produto.genre">
+    </mat-form-field>
+    <mat-form-field appearance="outline">
+        <mat-label>Plataforma</mat-label>
+        <input matInput placeholder="Placeholder" [(ngModel)]="produto.platform">
+    </mat-form-field>
+    <mat-form-field appearance="outline">
+        <mat-label>Link da Imagem</mat-label>
+        <input matInput placeholder="Placeholder" [(ngModel)]="produto.imageLink">
+    </mat-form-field>
+    <mat-form-field appearance="outline">
+        <mat-label>Preço</mat-label>
+        <input type="number" matInput placeholder="Placeholder" [(ngModel)]="produto.price">
+    </mat-form-field>
+    <mat-form-field appearance="outline">
+        <mat-label>Descrição</mat-label>
+        <input matInput placeholder="Placeholder" [(ngModel)]="produto.description">
+    </mat-form-field>
+    <mat-form-field appearance="outline">
+        <mat-label>Quantidade em Estoque</mat-label>
+        <input type="number" matInput placeholder="Placeholder" [(ngModel)]="produto.availableInStock">
+    </mat-form-field>
+
+    @if(produto.id == ""){
+    <button matButton="filled" (click)="cadastrarProduto()">Cadastrar</button>
+    }@else {
+       <button matButton="filled" (click)="editarProduto()">Editar</button>
+    }
+</div>
